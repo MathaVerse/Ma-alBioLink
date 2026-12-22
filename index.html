@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="id"><head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Ma&#39;al Pictures — Web Store &amp; Link-in-Bio</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
@@ -102,6 +102,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
+    html, body { touch-action: pan-x pan-y; }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
@@ -176,7 +177,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <header class="flex flex-col">
                 <h3 class="font-title text-title-md text-secondary" data-design-text-token="title-md">Instagram</h3>
-                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">@maalpictures</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">@maalpictures · Galeri karya terbaru</p>
               </header>
             </div>
             <span class="material-symbols-outlined text-primary text-title-lg shrink-0" aria-hidden="true">arrow_forward</span>
@@ -239,5 +240,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     </main>
   </div>
+  <script>
+    (function () {
+      document.addEventListener('wheel', function (e) {
+        if (e.ctrlKey) e.preventDefault();
+      }, { passive: false });
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0')) {
+          e.preventDefault();
+        }
+      });
+      document.addEventListener('touchstart', function (e) {
+        if (e.touches && e.touches.length > 1) e.preventDefault();
+      }, { passive: false });
+      document.addEventListener('gesturestart', function (e) {
+        e.preventDefault();
+      });
+    })();
+  </script>
 
 </body></html>
