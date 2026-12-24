@@ -84,6 +84,83 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
+  <script>
+    if (typeof tailwind !== 'undefined' && (!tailwind.config || !tailwind.config.theme || !tailwind.config.theme.extend || !tailwind.config.theme.extend.colors)) {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'primary': '#567D8D',
+              'on-primary': '#FFFFFF',
+              'primary-container': '#567D8D',
+              'on-primary-container': '#FFFFFF',
+              'secondary': '#284D5C',
+              'on-secondary': '#FFFFFF',
+              'secondary-container': '#FFFFFF',
+              'on-secondary-container': '#284D5C',
+              'surface': '#FFFFFF',
+              'on-surface': '#284D5C',
+              'surface-card': '#FFFFFF',
+              'surface-hover': '#FFFFFF',
+              'on-surface-variant': '#284D5C',
+              'outline': '#567D8D',
+              'outline-strong': '#284D5C',
+              'error': '#284D5C',
+              'on-error': '#FFFFFF',
+            },
+            borderRadius: {
+              'sm': '6px',
+              'DEFAULT': '10px',
+              'md': '12px',
+              'lg': '16px',
+              'xl': '24px',
+              'full': '9999px',
+            },
+            spacing: {
+              'gutter-xs': '4px',
+              'gutter-sm': '8px',
+              'gutter-md': '12px',
+              'gutter-lg': '16px',
+              'gutter-xl': '24px',
+              'section': '32px',
+              'page-margin': '20px',
+            },
+            fontFamily: {
+              'display': ['"Libre Bodoni"', 'sans-serif'],
+              'headline': ['"Libre Bodoni"', 'sans-serif'],
+              'title': ['"Poppins"', 'sans-serif'],
+              'body': ['"Poppins"', 'sans-serif'],
+              'label': ['"Poppins"', 'sans-serif'],
+              'mono': ['"Source Code Pro"', 'monospace'],
+            },
+            fontSize: {
+              'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+              'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+              'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+              'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+              'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+              'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+              'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+              'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+              'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+              'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+              'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+              'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+            },
+            transitionDuration: {
+              'state-change': '150ms',
+              'surface-enter': '250ms',
+            },
+            transitionTimingFunction: {
+              'state-change': 'ease-out',
+              'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            },
+          },
+        },
+      };
+    }
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
@@ -103,6 +180,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
     html, body { touch-action: pan-x pan-y; }
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
@@ -177,7 +271,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <header class="flex flex-col">
                 <h3 class="font-title text-title-md text-secondary" data-design-text-token="title-md">Instagram</h3>
-                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">@maalpictures</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">@maalpictures · Galeri karya terbaru</p>
               </header>
             </div>
             <span class="material-symbols-outlined text-primary text-title-lg shrink-0" aria-hidden="true">arrow_forward</span>
@@ -256,6 +350,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.addEventListener('gesturestart', function (e) {
         e.preventDefault();
       });
+
+      var revealTargets = document.querySelectorAll('main > section, main > footer, nav > a');
+      if (revealTargets.length) {
+        revealTargets.forEach(function (el) {
+          el.classList.add('reveal-on-scroll');
+        });
+
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, {
+            threshold: 0.08,
+            rootMargin: '0px 0px -24px 0px'
+          });
+
+          revealTargets.forEach(function (el) {
+            observer.observe(el);
+          });
+        } else {
+          revealTargets.forEach(function (el) {
+            el.classList.add('is-visible');
+          });
+        }
+      }
     })();
   </script>
 
